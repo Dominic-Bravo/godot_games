@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://wjp4qcqvxata"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4417n"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4417n"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[node name="Crate" type="RigidBody3D" unique_id=1744729176]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=135944192]
+mesh = SubResource("BoxMesh_4417n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=693050440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0115914345)
+shape = SubResource("ConvexPolygonShape3D_4417n")

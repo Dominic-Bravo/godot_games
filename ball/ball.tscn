@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://chhfkh8w5qjcc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bbgl8"]
+bounce = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_iuee5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xduj2"]
+radius = 43.046486
+
+[node name="Ball" type="RigidBody2D" unique_id=1809701613]
+physics_material_override = SubResource("PhysicsMaterial_bbgl8")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1341661129]
+position = Vector2(269, 116)
+scale = Vector2(-74.834755, 81.00001)
+mesh = SubResource("SphereMesh_iuee5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=469564954]
+position = Vector2(269, 117)
+shape = SubResource("CircleShape2D_xduj2")

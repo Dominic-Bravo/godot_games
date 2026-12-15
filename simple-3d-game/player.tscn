@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cxhcopwamc28s"]
+
+[ext_resource type="Script" uid="uid://mfcd71cslhc" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://c3377uks7lok8" path="res://player3d/Animation_Robot.glb" id="2_onrkg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yh8r4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t7tip"]
+height = 4.463867
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onrkg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2hs0m"]
+
+[node name="Player" type="CharacterBody3D" unique_id=565469797]
+transform = Transform3D(0.716, 0, 0, 0, 0.855, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1476488854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_yh8r4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1937513189]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999976, 0, 0, 0, 1, 0.0047525167, 2.248635, 0.012196779)
+shape = SubResource("CapsuleShape3D_t7tip")
+debug_color = Color(0.6228684, 0.70196074, 0.67633474, 0.41960785)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=553321932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+spring_length = 3.5
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1559732256]
+
+[node name="Robot" parent="." unique_id=930322141 instance=ExtResource("2_onrkg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Robot/RootNode/RobotArmature" parent_id_path=PackedInt32Array(930322141, 647646319) index="0" unique_id=496510786]
+bones/2/rotation = Quaternion(9.260631e-37, 1.1920929e-07, -7.768379e-30, 1)
+bones/7/rotation = Quaternion(-0.030921103, -0.0028561808, -0.0012830475, 0.99951696)
+bones/9/rotation = Quaternion(-0.054585785, -0.6898865, 0.069213845, 0.7185308)
+bones/10/rotation = Quaternion(0.30999243, 0.49933755, -0.36494017, 0.7220702)
+bones/23/rotation = Quaternion(0.043572344, 0.80457014, 0.05747793, 0.5894615)
+bones/24/rotation = Quaternion(0.08972539, -0.7050579, 0.25501353, 0.65559953)
+bones/36/rotation = Quaternion(0.9855181, 0.017586295, -0.084284574, 0.1460854)
+bones/37/rotation = Quaternion(0.27715442, 1.3188458e-07, -7.681656e-08, 0.9608254)
+bones/38/rotation = Quaternion(0.9795267, -0.02574706, 0.13731086, 0.14494924)
+bones/39/rotation = Quaternion(0.2771544, -3.053882e-07, 3.925641e-08, 0.9608255)
+
+[node name="Torso" parent="Robot/RootNode/RobotArmature/Skeleton3D/Body" parent_id_path=PackedInt32Array(930322141, 2038560522) index="0" unique_id=488715600]
+transform = Transform3D(1.0000001, 7.153142e-07, -5.0326375e-11, 5.826451e-11, -1.1920932e-07, 0.86502296, 7.153142e-07, -1.0000001, -1.0311879e-07, -4.766122e-05, 0.008012582, -0.0013225289)
+
+[node name="Ring2_L_end" parent="Robot/RootNode/RobotArmature/Skeleton3D/Ring2_L" parent_id_path=PackedInt32Array(930322141, 1750058910) index="0" unique_id=1337047137]
+transform = Transform3D(1.0106248, -7.450581e-09, 1.4901161e-08, 0, 1.0294157, 0, 9.313226e-09, 2.9802322e-08, 1.0368499, 0, 0.0013147518, 0)
+
+[node name="Area3D" type="Area3D" parent="Robot/RootNode/RobotArmature/Skeleton3D/Ring2_R" parent_id_path=PackedInt32Array(930322141, 75635692) index="1" unique_id=1632005645]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Robot/RootNode/RobotArmature/Skeleton3D/Ring2_R/Area3D" unique_id=1832841739]
+shape = SubResource("BoxShape3D_onrkg")
+
+[node name="Area3D" type="Area3D" parent="Robot/RootNode/RobotArmature/Skeleton3D/Hand_R" parent_id_path=PackedInt32Array(930322141, 341862350) index="0" unique_id=300569466]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Robot/RootNode/RobotArmature/Skeleton3D/Hand_R/Area3D" unique_id=1901985482]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, -1.4210855e-14, 1, -0.012342377, -0.007972638, 0.010729048)
+shape = SubResource("SphereShape3D_2hs0m")
+
+[editable path="Robot"]

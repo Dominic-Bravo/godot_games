@@ -1,0 +1,13 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1793499051
+README.md::TextFile::-1::1793443247::0::1::::<><><>0<>0<><>::
+::res://scenes/::1793444558
+bullet.tscn::PackedScene::-1::1793443247::0::1::::<><><>0<>0<><>::res://scripts/bullet.gd
+main.tscn::PackedScene::8037081937467417230::1793444558::0::1::::<><><>0<>0<><>::uid://bfs302yfp11dl::::res://scripts/main.gd<>res://scenes/player.tscn<>res://scenes/target.tscn
+player.tscn::PackedScene::-1::1793443247::0::1::::<><><>0<>0<><>::res://scripts/player.gd
+target.tscn::PackedScene::-1::1793443247::0::1::::<><><>0<>0<><>::res://scripts/target.gd
+::res://scripts/::1793444558
+bullet.gd::GDScript::6148458211189103059::1793443247::0::1::::<>Area2D<><>0<>0<><>::
+main.gd::GDScript::2776269877555456441::1793443247::0::1::::<>Node2D<><>0<>0<><>::
+player.gd::GDScript::2670819969961407957::1793444558::0::1::::<>CharacterBody2D<><>0<>0<><>::
+target.gd::GDScript::309033033080686093::1793443247::0::1::::<>StaticBody2D<><>0<>0<><>::

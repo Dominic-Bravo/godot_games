@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://coubqhosp3jve"]
+
+[ext_resource type="Script" uid="uid://bxvv8ypys56r" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://bdh43vfkvokcb" path="res://LaserWeapon.tscn" id="2_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://8a68pv52332m" path="res://BulletWeapon.tscn" id="3_hqtel"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e1yvt"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5ebp1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uqips"]
+size = Vector3(0.1, 0.12, 0.5)
+
+[node name="Player" type="CharacterBody3D" unique_id=437917877]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=383049151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_e1yvt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=745255019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_5ebp1")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=64544873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=949728826]
+spring_length = 0.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1599250405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraPivot/SpringArm3D/Camera3D" unique_id=1584180292]
+target_position = Vector3(0, 0, -50)
+
+[node name="GunBody" type="MeshInstance3D" parent="." unique_id=743269524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.35, -0.7)
+mesh = SubResource("BoxMesh_uqips")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1334201947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3514277, 1.3600333, -1.1029168)
+
+[node name="WeaponMount" type="Node3D" parent="." unique_id=525630572]
+
+[node name="BulletWeapon" parent="WeaponMount" unique_id=235230235 instance=ExtResource("3_hqtel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.35, -0.7)
+
+[node name="LaserWeapon" parent="WeaponMount" unique_id=809856215 instance=ExtResource("2_i3pqv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.35, -0.7)

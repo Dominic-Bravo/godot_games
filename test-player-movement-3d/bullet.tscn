@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://qlrghwk840nu"]
+
+[ext_resource type="Script" uid="uid://d2bm66csqnymd" path="res://bullet.gd" id="1_v7oki"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i3pqv"]
+
+[node name="Bullet" type="Area3D" unique_id=1623787600]
+script = ExtResource("1_v7oki")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=210832016]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_onrkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=23984425]
+shape = SubResource("CapsuleShape3D_i3pqv")
+
+[node name="CleanupTimer" type="Timer" parent="." unique_id=2118548400]
+wait_time = 3.0
+one_shot = true
+autostart = true

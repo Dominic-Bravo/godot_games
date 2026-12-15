@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bdh43vfkvokcb"]
+
+[ext_resource type="Script" uid="uid://cwet1h48sebue" path="res://laser_weapon.gd" id="1_w1etm"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_sweqy"]
+height = 0.5
+
+[node name="LaserWeapon" type="Node3D" unique_id=809856215]
+script = ExtResource("1_w1etm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=135713095]
+mesh = SubResource("SphereMesh_sweqy")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=110349468]

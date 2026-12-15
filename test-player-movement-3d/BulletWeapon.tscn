@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://8a68pv52332m"]
+
+[ext_resource type="Script" uid="uid://gl40b1agl27v" path="res://bullet_weapon.gd" id="1_vkqay"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w1etm"]
+top_radius = 0.0
+
+[node name="BulletWeapon" type="Node3D" unique_id=235230235]
+script = ExtResource("1_vkqay")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1265037286]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=648824131]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_w1etm")
