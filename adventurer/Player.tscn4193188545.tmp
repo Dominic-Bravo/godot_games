@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://b1p411krpbd5n"]
+
+[ext_resource type="Script" uid="uid://cixkmuhorcvwp" path="res://player.gd" id="1_kpjcp"]
+[ext_resource type="PackedScene" uid="uid://c3ypn5unouod" path="res://3d_models/Man.glb" id="1_xhfnw"]
+[ext_resource type="PackedScene" uid="uid://b7whq41x78h8s" path="res://cone_projectile.tscn" id="3_kne1u"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0rwas"]
+height = 2.0078125
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kpjcp"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kne1u"]
+top_radius = 0.0
+bottom_radius = 0.35
+
+[node name="Player" type="CharacterBody3D" unique_id=625455464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2556982, 0)
+script = ExtResource("1_kpjcp")
+projectile_scene = ExtResource("3_kne1u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1894942876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CapsuleShape3D_0rwas")
+debug_color = Color(0, 0.03876067, 0.15312499, 1)
+
+[node name="Man" parent="." unique_id=1425907006 instance=ExtResource("1_xhfnw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Skeleton3D" parent="Man/RootNode/CharacterArmature" parent_id_path=PackedInt32Array(1425907006, 994893833) index="0" unique_id=1098478994]
+bones/1/position = Vector3(4.5321945e-06, 0.008289528, -0.00045605682)
+bones/1/rotation = Quaternion(-9.7966075e-32, 0.2355304, 4.0423967e-31, 0.97186697)
+bones/4/rotation = Quaternion(0.08546471, -0.23748347, 0.011578174, 0.96755534)
+bones/5/rotation = Quaternion(0.003636484, 2.2566837e-10, -2.1362876e-09, 0.99999344)
+bones/6/rotation = Quaternion(-0.009471053, 6.7798237e-07, -8.586012e-10, 0.9999552)
+bones/7/rotation = Quaternion(-0.02451086, -0.0002753924, 0.00012030278, 0.9996996)
+bones/9/rotation = Quaternion(0.6611009, -0.40237138, -0.40673053, -0.48539993)
+bones/10/rotation = Quaternion(-0.11353286, -0.03550269, -0.18434846, 0.97563595)
+bones/11/rotation = Quaternion(0.011239725, 0.017744467, 0.010479184, 0.9997245)
+bones/13/rotation = Quaternion(-0.040890895, -0.03214563, 0.067043506, 0.99639344)
+bones/14/rotation = Quaternion(-0.07907354, 0.011655674, 0.025053125, 0.99648577)
+bones/15/rotation = Quaternion(-0.02987231, 0.0097807655, 0.004962078, 0.9994936)
+bones/19/rotation = Quaternion(-0.019045563, 0.009171968, -0.011120979, 0.99971473)
+bones/23/rotation = Quaternion(-0.07517977, 0.03008512, -0.007480252, 0.996688)
+bones/29/rotation = Quaternion(0.041727766, -0.12201461, 0.08518156, 0.9879855)
+bones/30/rotation = Quaternion(-0.08858773, -0.05560282, 0.12199242, 0.9870048)
+bones/31/rotation = Quaternion(-0.47743234, 0.84600806, 0.037490796, 0.23435713)
+bones/32/rotation = Quaternion(-0.77728593, 0.17743704, -0.06910603, 0.5996392)
+bones/33/rotation = Quaternion(-0.018172769, 0.011148131, 0.21277572, 0.9768685)
+bones/34/rotation = Quaternion(0.010541511, -0.02121429, -0.039322168, 0.9989458)
+bones/36/rotation = Quaternion(0.091446236, 0.025758827, -0.052698314, 0.994081)
+bones/37/rotation = Quaternion(-0.08878325, -0.011361824, -0.024741499, 0.99567884)
+bones/38/rotation = Quaternion(-0.6215422, -0.017913917, 0.102678224, 0.77641577)
+bones/39/rotation = Quaternion(0.026605288, 0.019684125, -0.011435354, 0.9993868)
+bones/40/rotation = Quaternion(-0.091254465, -0.028162114, 0.010530712, 0.9953736)
+bones/41/rotation = Quaternion(-0.5782695, 0.10075097, -0.031262737, 0.8089971)
+bones/42/rotation = Quaternion(-0.64422995, -0.008643516, -0.09900489, 0.75834775)
+bones/43/rotation = Quaternion(0.0132245645, 0.05206189, -0.09541602, 0.9939872)
+bones/45/rotation = Quaternion(-0.43443716, -0.07714395, 0.23358253, 0.86645967)
+bones/46/rotation = Quaternion(-0.5581508, -0.01270806, 0.3020418, 0.77270764)
+bones/47/rotation = Quaternion(0.019410033, 0.07379481, -0.2027294, 0.9762573)
+bones/48/rotation = Quaternion(-0.12658867, -0.17958419, 0.16197224, 0.96202385)
+bones/49/rotation = Quaternion(-0.25037506, 0.047009207, 0.0880591, 0.96298915)
+bones/50/rotation = Quaternion(-0.529398, 0.052021414, 0.03642202, 0.8459935)
+bones/51/rotation = Quaternion(-0.0987528, -0.5473803, 0.34379673, 0.7565887)
+bones/52/rotation = Quaternion(-0.17650431, 0.17617433, -0.31690994, 0.91508305)
+bones/53/rotation = Quaternion(-0.08858774, 0.05560279, -0.12199231, 0.9870048)
+bones/54/rotation = Quaternion(-0.5356169, 0.021101318, 0.83565843, -0.11976804)
+bones/55/rotation = Quaternion(0.1868226, 0.68198025, -0.18682244, 0.6819807)
+bones/56/rotation = Quaternion(0.55498993, 0.12543508, 0.8048167, 0.1688854)
+bones/57/rotation = Quaternion(0.16754255, -0.686971, 0.1675424, 0.6869715)
+
+[node name="PunchHitbox" type="Area3D" parent="Man" unique_id=95780000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.4, -0.02537775, -0.5, 0.4924425)
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Man/PunchHitbox" unique_id=590578293]
+shape = SubResource("BoxShape3D_kpjcp")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1354325663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=282262499]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0)
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=399651168]
+
+[node name="SpellSpawnPoint" type="Marker3D" parent="." unique_id=1982865736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.617054, 2.321198, 0.8765528)
+
+[node name="AimIndicator" type="Node3D" parent="SpellSpawnPoint" unique_id=1582319027]
+
+[node name="AimLine" type="MeshInstance3D" parent="SpellSpawnPoint/AimIndicator" unique_id=2036356627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 8.410001, 0, 0, 0)
+
+[node name="PreviewCone" type="MeshInstance3D" parent="SpellSpawnPoint/AimIndicator" unique_id=1130774765]
+transform = Transform3D(1, 0, 0, 0, -0.051685344, -0.9986634, 0, 0.9986634, -0.051685344, 0, 0, 0)
+mesh = SubResource("CylinderMesh_kne1u")
+
+[editable path="Man"]

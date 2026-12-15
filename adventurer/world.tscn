@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://vbstav4gqt6f"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_gv5m4"]
-size = Vector3(20, 1, 20)
+size = Vector3(100, 1, 100)
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_f3sb7"]
-data = PackedVector3Array(-10, 0.5, 10, 10, 0.5, 10, -10, -0.5, 10, 10, 0.5, 10, 10, -0.5, 10, -10, -0.5, 10, 10, 0.5, -10, -10, 0.5, -10, 10, -0.5, -10, -10, 0.5, -10, -10, -0.5, -10, 10, -0.5, -10, 10, 0.5, 10, 10, 0.5, -10, 10, -0.5, 10, 10, 0.5, -10, 10, -0.5, -10, 10, -0.5, 10, -10, 0.5, -10, -10, 0.5, 10, -10, -0.5, -10, -10, 0.5, 10, -10, -0.5, 10, -10, -0.5, -10, 10, 0.5, 10, -10, 0.5, 10, 10, 0.5, -10, -10, 0.5, 10, -10, 0.5, -10, 10, 0.5, -10, -10, -0.5, 10, 10, -0.5, 10, -10, -0.5, -10, 10, -0.5, 10, 10, -0.5, -10, -10, -0.5, -10)
+[sub_resource type="BoxShape3D" id="BoxShape3D_kpjcp"]
+size = Vector3(100, 1, 100)
 
 [node name="World" type="Node3D" unique_id=1578045709]
 
@@ -13,5 +13,5 @@ data = PackedVector3Array(-10, 0.5, 10, 10, 0.5, 10, -10, -0.5, 10, 10, 0.5, 10,
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2051003241]
 mesh = SubResource("BoxMesh_gv5m4")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=462895551]
-shape = SubResource("ConcavePolygonShape3D_f3sb7")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=349147847]
+shape = SubResource("BoxShape3D_kpjcp")
